@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Seguro | Curso Lucrativo de Ovos de Páscoa</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+
+    <!-- Header Simples -->
+    <nav class="navbar checkout-nav reveal-top">
+        <div class="container nav-content checkout-nav-content">
+            <h1 class="logo">Choco<span>Lucro</span></h1>
+            <div class="secure-checkout-badge">
+                <span class="icon">🔒</span> Checkout Seguro
+            </div>
+            <a href="index.html" class="back-link">Voltar ao site</a>
+        </div>
+    </nav>
+
+    <main class="checkout-container reveal-up">
+        <div class="checkout-wrapper">
+            <div class="checkout-grid">
+                
+                <!-- LEFT COLUMN: Product Summary -->
+                <div class="checkout-left">
+                    <div class="product-summary-card">
+                        <div class="urgency-banner">
+                            ⏳ Oferta de lançamento por tempo limitado
+                        </div>
+                        <div class="product-header">
+                            <img src="premium_easter_egg_truffle.png" alt="Curso Ovos de Páscoa" class="product-image">
+                            <div class="product-title-area">
+                                <h2>Curso Lucrativo de Ovos de Páscoa</h2>
+                                <span class="access-badge">Acesso vitalício</span>
+                            </div>
+                        </div>
+
+                        <div class="product-price-highlight">
+                            <span class="currency">R$</span>
+                            <span class="amount">10,99</span>
+                        </div>
+
+                        <ul class="benefits-list">
+                            <li><span class="check">✓</span> Aprenda ovos de colher gourmet</li>
+                            <li><span class="check">✓</span> Técnicas de temperagem profissional</li>
+                            <li><span class="check">✓</span> Estratégias de venda na Páscoa</li>
+                        </ul>
+
+                        <div class="trust-icons">
+                            <div class="trust-item"><span class="icon">🔒</span> Pagamento seguro</div>
+                            <div class="trust-item"><span class="icon">🛡️</span> Compra protegida</div>
+                            <div class="trust-item"><span class="icon">💬</span> Suporte ao cliente</div>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Elements -->
+                    <div class="conversion-badges">
+                        <div class="badge-item">
+                            <span class="icon highlight-orange">⭐</span> Mais de 1.200 alunos
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon highlight-green">🛡️</span> Garantia de 7 dias
+                        </div>
+                    </div>
+
+                    <div class="testimonials-section">
+                        <h3>O que os alunos dizem</h3>
+                        <div class="testimonial">
+                            <div class="testimo-header">
+                                <div class="stars">⭐⭐⭐⭐⭐</div>
+                                <strong>Maria S.</strong>
+                            </div>
+                            <p>"Já vendi 30 ovos na primeira semana! O módulo de precificação salvou meu negócio."</p>
+                        </div>
+                        <div class="testimonial">
+                            <div class="testimo-header">
+                                <div class="stars">⭐⭐⭐⭐⭐</div>
+                                <strong>Ana P.</strong>
+                            </div>
+                            <p>"A técnica de temperagem é perfeita. Nunca mais perdi chocolate. Recomendo muito!"</p>
+                        </div>
+                        <div class="testimonial">
+                            <div class="testimo-header">
+                                <div class="stars">⭐⭐⭐⭐⭐</div>
+                                <strong>Juliana T.</strong>
+                            </div>
+                            <p>"Didática incrível, direto ao ponto. Os recheios de pistache são os que mais vendem aqui."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Payment Form -->
+                <div class="checkout-right">
+                    <div class="payment-form-card">
+                        <h2>Dados de Pagamento</h2>
+                        <form id="checkout-form" onsubmit="handleCheckout(event)">
+                            
+                            <!-- Personal Info -->
+                            <div class="form-section">
+                                <div class="form-group">
+                                    <label for="nome">Nome completo</label>
+                                    <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">E-mail</label>
+                                    <input type="email" id="email" required placeholder="Para onde enviaremos o acesso?">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cpf">CPF</label>
+                                    <input type="text" id="cpf" required placeholder="000.000.000-00">
+                                </div>
+                            </div>
+
+                            <!-- Payment Method Selector -->
+                            <div class="form-section">
+                                <label class="section-label">Como você prefere pagar?</label>
+                                <div class="method-selector">
+                                    <label class="method-card active" id="label-pix">
+                                        <input type="radio" name="payment_method" value="pix" checked onchange="changeMethod('pix')">
+                                        <span class="icon">💠</span>
+                                        <span class="method-name">Pix</span>
+                                    </label>
+                                    <label class="method-card" id="label-card">
+                                        <input type="radio" name="payment_method" value="card" onchange="changeMethod('card')">
+                                        <span class="icon">💳</span>
+                                        <span class="method-name">Cartão de Débito</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Pix Section -->
+                            <div id="section-pix" class="payment-details active">
+                                <div class="pix-info-box">
+                                    <div class="pix-message">
+                                        <strong>Pague via Pix e libere agora!</strong>
+                                        <p>Copie o código ou escaneie o QR Code.</p>
+                                    </div>
+                                    <div class="timer">⏳ Tempo restante: <span id="time">15:00</span></div>
+                                </div>
+                                
+                                <div class="pix-action-area" id="pix-generate-area">
+                                    <button type="button" class="btn btn-outline btn-block" onclick="generatePix()">Gerar Código Pix</button>
+                                </div>
+
+                                <div class="pix-code-area" id="pix-code-area" style="display: none;">
+                                    <div class="qr-placeholder">
+                                        [ QR Code Falso ]
+                                    </div>
+                                    <label style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom:5px; display:block;">Código Pix Copia e Cola:</label>
+                                    <div class="copy-field">
+                                        <input type="text" value="00020126420014BR.GOV.BCB.PIX0120exemplo@chocolucro.com..." readonly id="pixCode">
+                                        <button type="button" onclick="copyPix()">Copiar</button>
+                                    </div>
+                                    <p class="copy-success" id="copySuccess">Copiado com sucesso!</p>
+                                </div>
+                            </div>
+
+                            <!-- Card Section -->
+                            <div id="section-card" class="payment-details">
+                                <div class="form-group">
+                                    <label for="cardNumber">Número do Cartão</label>
+                                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half">
+                                        <label for="validate">Validade</label>
+                                        <input type="text" id="validate" placeholder="MM/AA">
+                                    </div>
+                                    <div class="form-group half">
+                                        <label for="cvv">CVV</label>
+                                        <input type="text" id="cvv" placeholder="123">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardName">Nome impresso no cartão</label>
+                                    <input type="text" id="cardName" placeholder="JOAO DA SILVA">
+                                </div>
+                            </div>
+
+                            <!-- CTA Button -->
+                            <div class="cta-area">
+                                <button type="submit" class="btn btn-primary btn-large btn-block glow-effect" id="btn-submit">
+                                    FINALIZAR COMPRA SEGURA
+                                </button>
+                                <div class="cta-trust">
+                                    <span>🔒 Ambiente Seguro</span>
+                                    <span>⚡ Liberação imediata após pagamento</span>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-active');
+                    }
+                });
+            });
+            document.querySelectorAll('.reveal-up, .reveal-top').forEach(el => observer.observe(el));
+        });
+
+        function changeMethod(method) {
+            // Update tabs visually
+            document.getElementById('label-pix').classList.remove('active');
+            document.getElementById('label-card').classList.remove('active');
+            document.getElementById('label-' + method).classList.add('active');
+
+            // Hide/Show sections
+            document.getElementById('section-pix').classList.remove('active');
+            document.getElementById('section-card').classList.remove('active');
+            document.getElementById('section-' + method).classList.add('active');
+
+            // Handle CTA Text Content depending on method and pix generation
+            const btn = document.getElementById('btn-submit');
+            if(method === 'pix') {
+                btn.textContent = 'FINALIZAR COMPRA SEGURA';
+                document.getElementById('pix-generate-area').style.display = 'block';
+                document.getElementById('pix-code-area').style.display = 'none';
+            } else {
+                btn.textContent = 'FINALIZAR COMPRA COM CARTÃO';
+            }
+        }
+
+        function generatePix() {
+            document.getElementById('pix-generate-area').style.display = 'none';
+            document.getElementById('pix-code-area').style.display = 'block';
+            startPixTimer();
+        }
+
+        function copyPix() {
+            var copyText = document.getElementById("pixCode");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // Mobile compatibility
+            navigator.clipboard.writeText(copyText.value);
+            
+            var msg = document.getElementById("copySuccess");
+            msg.style.display = "block";
+            setTimeout(() => { msg.style.display = "none"; }, 3000);
+        }
+
+        let timerInterval;
+        function startPixTimer() {
+            clearInterval(timerInterval);
+            let time = 15 * 60; // 15 minutes
+            const display = document.getElementById('time');
+            
+            timerInterval = setInterval(function () {
+                let minutes = parseInt(time / 60, 10);
+                let seconds = parseInt(time % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--time < 0) {
+                    time = 0;
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function handleCheckout(e) {
+            e.preventDefault();
+            const method = document.querySelector('input[name="payment_method"]:checked').value;
+            const btn = document.getElementById('btn-submit');
+            
+            btn.innerHTML = 'Processando...';
+            btn.style.pointerEvents = 'none';
+            btn.style.opacity = '0.8';
+
+            setTimeout(() => {
+                if(method === 'pix') {
+                    if(document.getElementById('pix-code-area').style.display === 'none') {
+                        generatePix();
+                        btn.innerHTML = 'FINALIZAR COMPRA SEGURA';
+                        btn.style.pointerEvents = 'auto';
+                        btn.style.opacity = '1';
+                        return;
+                    } else {
+                        alert('Pagamento Pix simulado com sucesso! Acesso liberado.');
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    alert('Pagamento com Cartão aprovado! Acesso liberado.');
+                    window.location.href = 'index.html';
+                }
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
